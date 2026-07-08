@@ -1,0 +1,279 @@
+/* ==========================================================================
+   Responsive Overrides
+   ========================================================================== */
+
+/* 1. Large screens to Tablets (Desktop Grid 4 Cols, Tablet Grid 2 Cols) */
+@media (max-width: 1023px) {
+  /* Layout adjustments */
+  .event-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .hero-content-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 30px;
+    padding-top: 40px;
+  }
+
+  .hero-text {
+    align-items: center;
+  }
+
+  .hero-heading {
+    font-size: 3rem;
+  }
+
+  .hero-visual {
+    height: 120px;
+    margin-top: 20px;
+  }
+
+  .hero-stats-card {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    animation: none;
+  }
+
+  .featured-banner-card {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-image {
+    min-height: 280px;
+  }
+
+  .featured-image::after {
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.6), transparent);
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .registration-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .registration-summary-card {
+    order: -1; /* Summary card goes to top on mobile/tablet */
+  }
+
+  .admin-layout {
+    grid-template-columns: 1fr; /* sidebar top, content bottom */
+  }
+
+  .admin-sidebar {
+    height: auto;
+    position: relative;
+    padding: 20px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .sidebar-brand {
+    margin-bottom: 20px;
+  }
+
+  .sidebar-nav ul {
+    flex-direction: row;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .sidebar-footer {
+    display: none; /* hide from sidebar since we don't have space */
+  }
+
+  .admin-main {
+    padding: 24px;
+    height: auto;
+  }
+
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .admin-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 2. Tablets to Mobile (Mobile Grid 1 Col) */
+@media (max-width: 768px) {
+  /* Navbar Burger Menu */
+  .hamburger-menu {
+    display: flex;
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 80px;
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 80px);
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 40px 24px;
+    gap: 40px;
+    transition: var(--transition);
+    z-index: 999;
+  }
+
+  .nav-menu.active {
+    left: 0;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .nav-link {
+    font-size: 1.25rem;
+  }
+
+  /* Hamburger Menu Animations */
+  .hamburger-menu.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  .hamburger-menu.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger-menu.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  /* Footer styling adjustments */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+}
+
+/* 3. Small Mobile Devices */
+@media (max-width: 600px) {
+  .event-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-heading {
+    font-size: 2.2rem;
+  }
+
+  .hero-ctas {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-ctas .btn {
+    width: 100%;
+  }
+
+  .featured-info {
+    padding: 24px;
+  }
+
+  .featured-title {
+    font-size: 1.6rem;
+  }
+
+  .featured-meta {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .countdown-timer {
+    justify-content: space-between;
+  }
+
+  .time-block {
+    min-width: 50px;
+    flex: 1;
+  }
+
+  .details-title {
+    font-size: 2rem;
+  }
+
+  .details-quick-meta {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .details-card {
+    padding: 24px;
+  }
+
+  .registration-form-card {
+    padding: 24px;
+  }
+
+  .filters-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Admin components */
+  .admin-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .admin-header .header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .admin-header .header-actions .btn {
+    flex: 1;
+  }
+
+  /* Chat window adjustments */
+  .chat-window {
+    width: calc(100vw - 32px);
+    right: -10px;
+    height: 480px;
+  }
+
+  /* Modals adjustment */
+  .modal-card {
+    border-radius: var(--radius-md);
+  }
+
+  .modal-form {
+    padding: 16px 20px;
+  }
+
+  .form-row .col-6 {
+    grid-column: span 12; /* full width on mobile for form items */
+  }
+
+  .admin-table-card .table-header {
+    padding: 16px 20px;
+  }
+
+  .admin-table th,
+  .admin-table td {
+    padding: 12px 14px;
+  }
+}

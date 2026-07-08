@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | GatherWay</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Modular CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="admin-body">
+  <!-- Admin Navigation Layout -->
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-accent">G</span>atherWay
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <ul>
+          <li><a href="#" class="sidebar-link active"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+          <li><a href="index.html" class="sidebar-link"><i class="fas fa-home"></i> Back to Site</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="user-avatar"><i class="fas fa-user-shield"></i></div>
+          <div class="user-info">
+            <h5>Administrator</h5>
+            <p>System Owner</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="admin-main">
+      <!-- Admin Header -->
+      <header class="admin-header glass">
+        <div>
+          <h1>Event Dashboard</h1>
+          <p>Create, manage, and monitor your platform's listings and registration counts.</p>
+        </div>
+        <div class="header-actions">
+          <button id="add-event-btn" class="btn btn-primary"><i class="fas fa-plus"></i> Create New Event</button>
+          <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Dark Mode">
+            <i class="fas fa-moon"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Stats Metrics Grid -->
+      <section class="admin-stats-grid">
+        <div class="stat-card glass">
+          <div class="stat-icon-wrapper blue">
+            <i class="far fa-calendar-alt"></i>
+          </div>
+          <div>
+            <span class="stat-title">Total Events</span>
+            <h3 id="stat-total-events" class="stat-value">0</h3>
+          </div>
+        </div>
+
+        <div class="stat-card glass">
+          <div class="stat-icon-wrapper green">
+            <i class="fas fa-users"></i>
+          </div>
+          <div>
+            <span class="stat-title">Total Attendees</span>
+            <h3 id="stat-total-attendees" class="stat-value">0</h3>
+          </div>
+        </div>
+
+        <div class="stat-card glass">
+          <div class="stat-icon-wrapper purple">
+            <i class="fas fa-ticket-alt"></i>
+          </div>
+          <div>
+            <span class="stat-title">Registrations Rate</span>
+            <h3 id="stat-total-registrations" class="stat-value">0</h3>
+          </div>
+        </div>
+
+        <div class="stat-card glass">
+          <div class="stat-icon-wrapper orange">
+            <i class="fas fa-pie-chart"></i>
+          </div>
+          <div>
+            <span class="stat-title">Capacity Filled</span>
+            <h3 id="stat-capacity-filled" class="stat-value">0%</h3>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category Demographics and Recent Activity Row -->
+      <section class="admin-charts-grid">
+        <div class="charts-card glass">
+          <h3>Category Distribution</h3>
+          <p class="charts-desc">Ratio of event categories hosted on the platform</p>
+          <div class="category-list" id="category-distribution-container">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <div class="charts-card glass">
+          <h3>Platform Highlights</h3>
+          <ul class="highlights-list">
+            <li><i class="fas fa-info-circle info-icon"></i> <span>Platform is loaded from <strong>localStorage</strong> persistence.</span></li>
+            <li><i class="fas fa-check-circle success-icon"></i> <span>Registrations automatically increment attendee counts.</span></li>
+            <li><i class="fas fa-exclamation-triangle warning-icon"></i> <span>Deleting events will automatically wipe associated registration records.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Events List Table Card -->
+      <section class="admin-table-card glass">
+        <div class="table-header">
+          <h3>Active Listings</h3>
+          <div class="table-search">
+            <i class="fas fa-search"></i>
+            <input type="text" id="table-search-input" placeholder="Search events...">
+          </div>
+        </div>
+        
+        <div class="table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Event Info</th>
+                <th>Category</th>
+                <th>Date & Time</th>
+                <th>Venue</th>
+                <th>Capacity Ratio</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- CREATE / EDIT EVENT MODAL -->
+  <div class="modal-overlay" id="event-modal">
+    <div class="modal-card glass">
+      <div class="modal-header">
+        <h3 id="modal-title">Create New Event</h3>
+        <button class="modal-close-btn" id="modal-close-btn"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="event-form" class="modal-form" novalidate>
+        <input type="hidden" id="edit-event-id">
+        
+        <!-- Grid layout in modal form -->
+        <div class="form-row">
+          <div class="form-group col-12">
+            <label for="event-title-input">Event Title <span class="required">*</span></label>
+            <input type="text" id="event-title-input" placeholder="e.g. Artificial Intelligence Workshop" required>
+            <span class="error-message" id="event-title-error"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group col-6">
+            <label for="event-category-select">Category <span class="required">*</span></label>
+            <select id="event-category-select" required>
+              <option value="Technology">Technology</option>
+              <option value="Workshop">Workshop</option>
+              <option value="Music">Music</option>
+              <option value="Business">Business</option>
+              <option value="Sports">Sports</option>
+              <option value="Seminar">Seminar</option>
+              <option value="Education">Education</option>
+              <option value="Art">Art</option>
+            </select>
+          </div>
+          <div class="form-group col-6">
+            <label for="event-max-attendees">Max Attendees <span class="required">*</span></label>
+            <input type="number" id="event-max-attendees" min="1" placeholder="e.g. 100" required>
+            <span class="error-message" id="event-max-attendees-error"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group col-6">
+            <label for="event-date-input">Event Date <span class="required">*</span></label>
+            <input type="date" id="event-date-input" required>
+            <span class="error-message" id="event-date-error"></span>
+          </div>
+          <div class="form-group col-6">
+            <label for="event-time-input">Start Time <span class="required">*</span></label>
+            <input type="time" id="event-time-input" required>
+            <span class="error-message" id="event-time-error"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group col-12">
+            <label for="event-venue-input">Venue / Location <span class="required">*</span></label>
+            <input type="text" id="event-venue-input" placeholder="e.g. Grand Plaza, Chicago" required>
+            <span class="error-message" id="event-venue-error"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group col-12">
+            <label for="event-image-input">Banner Image URL</label>
+            <input type="url" id="event-image-input" placeholder="e.g. https://images.unsplash.com/... (optional)">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group col-12">
+            <label for="event-desc-input">Detailed Description</label>
+            <textarea id="event-desc-input" rows="4" placeholder="Brief details about schedule, targets, etc..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="modal-submit-btn">Save Event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRMATION DIALOG -->
+  <div class="modal-overlay" id="confirm-modal">
+    <div class="modal-card glass confirm-modal-card">
+      <div class="confirm-content">
+        <i class="fas fa-exclamation-triangle warning-large-icon"></i>
+        <h3>Delete Event?</h3>
+        <p>Are you sure you want to permanently delete this event? This action will remove all associated registrations and cannot be undone.</p>
+      </div>
+      <div class="confirm-footer">
+        <button class="btn btn-outline" id="confirm-cancel-btn">No, Cancel</button>
+        <button class="btn btn-danger" id="confirm-delete-btn">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

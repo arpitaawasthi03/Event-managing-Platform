@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Details | GatherWay</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Modular CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/event.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="header sticky-nav">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo">
+        <span class="logo-accent">G</span>atherWay
+      </a>
+      
+      <button class="hamburger-menu" id="hamburger-btn" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="index.html#explore-events" class="nav-link">Events</a></li>
+          <li><a href="admin.html" class="nav-link">Admin Dashboard</a></li>
+        </ul>
+        
+        <div class="nav-actions">
+          <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Dark Mode">
+            <i class="fas fa-moon"></i>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Error View (Hidden by default) -->
+  <div id="error-view" class="container error-container glass" style="display: none; margin-top: 120px; margin-bottom: 80px; text-align: center; padding: 60px 20px;">
+    <i class="fas fa-exclamation-triangle" style="font-size: 3.5rem; color: #eb5757; margin-bottom: 20px;"></i>
+    <h2>Event Not Found</h2>
+    <p style="margin-bottom: 30px; color: var(--text-secondary);">The event you are looking for may have been deleted, or the link is invalid.</p>
+    <a href="index.html" class="btn btn-primary">Return to Homepage</a>
+  </div>
+
+  <!-- Event Details Container -->
+  <main id="details-view" class="details-main" style="display: none;">
+    <!-- Large Banner Image Header -->
+    <div class="details-hero" id="details-hero-banner">
+      <div class="details-hero-overlay"></div>
+      <div class="container details-hero-content">
+        <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Events</a>
+        <div class="details-header-badges">
+          <span class="category-badge" id="details-category">Category</span>
+          <span class="status-badge" id="details-status-badge">Upcoming</span>
+        </div>
+        <h1 class="details-title" id="details-title">Event Title</h1>
+        <div class="details-quick-meta">
+          <span><i class="far fa-calendar-alt"></i> <span id="details-quick-date">August 15, 2026</span></span>
+          <span><i class="fas fa-map-marker-alt"></i> <span id="details-quick-venue">Silicon Hall, SF</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="container details-grid">
+      <!-- Left: Description and Venue Details -->
+      <section class="details-content-panel">
+        <div class="details-card glass">
+          <h3>About the Event</h3>
+          <p id="details-description" class="event-long-description">Event description will load here...</p>
+        </div>
+
+        <div class="details-card glass venue-details-card">
+          <h3>Date, Time & Location</h3>
+          <div class="venue-items">
+            <div class="venue-item">
+              <i class="fas fa-calendar-day"></i>
+              <div>
+                <h5>Date & Time</h5>
+                <p id="details-date-time">August 15, 2026 at 09:00 AM</p>
+              </div>
+            </div>
+            <div class="venue-item">
+              <i class="fas fa-map-marked-alt"></i>
+              <div>
+                <h5>Location</h5>
+                <p id="details-venue">Silicon Hall, Convention Center, San Francisco</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Action Sidebar -->
+      <aside class="details-sidebar-panel">
+        <!-- Ticket Registration Card -->
+        <div class="sidebar-card glass registration-card">
+          <div class="capacity-info">
+            <div class="capacity-stats">
+              <span id="details-seats-remaining">... seats left</span>
+              <span class="capacity-total" id="details-attendee-ratio">0/0 filled</span>
+            </div>
+            <div class="capacity-progress-bar">
+              <div class="progress-fill" id="details-capacity-bar" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="countdown-card">
+            <h5>Event Starts In</h5>
+            <div class="countdown-timer timer-small" id="details-countdown">
+              <div class="time-block"><span id="days">00</span><label>D</label></div>
+              <div class="time-block"><span id="hours">00</span><label>H</label></div>
+              <div class="time-block"><span id="minutes">00</span><label>M</label></div>
+              <div class="time-block"><span id="seconds">00</span><label>S</label></div>
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <button id="register-btn" class="btn btn-primary btn-full">Register for Event</button>
+            <button id="favorite-btn" class="btn btn-outline btn-full"><i class="far fa-heart"></i> Add to Saved</button>
+          </div>
+        </div>
+
+        <!-- Share Card -->
+        <div class="sidebar-card glass share-card">
+          <h4>Share Event</h4>
+          <p>Spread the word to friends and colleagues.</p>
+          <div class="share-buttons">
+            <button class="share-icon-btn copy" id="share-copy-btn" title="Copy Link"><i class="fas fa-link"></i></button>
+            <a href="#" class="share-icon-btn twitter" id="share-twitter" target="_blank" title="Share on Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="share-icon-btn facebook" id="share-facebook" target="_blank" title="Share on Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="share-icon-btn linkedin" id="share-linkedin" target="_blank" title="Share on LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Related Events Section -->
+    <section class="related-events-section container">
+      <div class="section-header">
+        <span class="section-tag">Recommendations</span>
+        <h2 class="section-title">Related Events</h2>
+      </div>
+      <div class="event-grid" id="related-events-grid">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-accent">G</span>atherWay
+        </a>
+        <p>Premium serverless event directory and attendee registration system built with pure Vanilla JavaScript.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#explore-events">Explore Events</a></li>
+          <li><a href="admin.html">Host Dashboard</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Popular Categories</h4>
+        <ul>
+          <li><a href="index.html#explore-events">Technology</a></li>
+          <li><a href="index.html#explore-events">Workshops</a></li>
+          <li><a href="index.html#explore-events">Music & Arts</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>Keep Updated</h4>
+        <p>Subscribe to receive notifications when new events are added.</p>
+        <form class="newsletter-form">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit" class="btn btn-primary">Join</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 GatherWay. All rights reserved. Made with vanilla JavaScript.</p>
+      <div class="footer-policies">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="js/eventDetails.js"></script>
+</body>
+</html>

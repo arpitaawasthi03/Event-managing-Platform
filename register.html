@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Registration | GatherWay</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Modular CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/event.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="header sticky-nav">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo">
+        <span class="logo-accent">G</span>atherWay
+      </a>
+      
+      <button class="hamburger-menu" id="hamburger-btn" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="index.html#explore-events" class="nav-link">Events</a></li>
+          <li><a href="admin.html" class="nav-link">Admin Dashboard</a></li>
+        </ul>
+        
+        <div class="nav-actions">
+          <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Dark Mode">
+            <i class="fas fa-moon"></i>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Registration Section -->
+  <main class="container registration-main" style="margin-top: 120px; margin-bottom: 80px;">
+    <!-- Invalid Event State -->
+    <div id="invalid-event-view" class="error-container glass" style="display: none; text-align: center; padding: 60px 20px;">
+      <i class="fas fa-exclamation-triangle" style="font-size: 3.5rem; color: #eb5757; margin-bottom: 20px;"></i>
+      <h2>Invalid Registration Attempt</h2>
+      <p style="margin-bottom: 30px; color: var(--text-secondary);">No event was selected for registration, or the event has been deleted.</p>
+      <a href="index.html" class="btn btn-primary">Browse Active Events</a>
+    </div>
+
+    <!-- Registration Grid -->
+    <div class="registration-grid" id="registration-form-view">
+      <!-- Left: Form Card -->
+      <div class="registration-form-card glass">
+        <div class="form-header">
+          <h2>Secure Your Ticket</h2>
+          <p>Fill out the fields below. A confirmation will be sent to your email.</p>
+        </div>
+
+        <form id="registration-form" novalidate>
+          <input type="hidden" id="event-id-input">
+
+          <!-- Full Name Field -->
+          <div class="form-group">
+            <label for="full-name-input">Full Name <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <i class="far fa-user input-icon"></i>
+              <input type="text" id="full-name-input" placeholder="e.g. Jane Doe" required>
+            </div>
+            <span class="error-message" id="full-name-error"></span>
+          </div>
+
+          <!-- Email Field -->
+          <div class="form-group">
+            <label for="email-input">Email Address <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <i class="far fa-envelope input-icon"></i>
+              <input type="email" id="email-input" placeholder="e.g. jane.doe@example.com" required>
+            </div>
+            <span class="error-message" id="email-error"></span>
+          </div>
+
+          <!-- Phone Number Field -->
+          <div class="form-group">
+            <label for="phone-input">Phone Number <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <i class="fas fa-phone-alt input-icon"></i>
+              <input type="tel" id="phone-input" placeholder="e.g. +1 (555) 019-2834" required>
+            </div>
+            <span class="error-message" id="phone-error"></span>
+          </div>
+
+          <div class="form-terms">
+            <p>By registering, you agree to GatherWay's <a href="#">Terms of Service</a> and <a href="#">Code of Conduct</a>.</p>
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn btn-primary btn-full btn-lg">
+            <span>Confirm Registration</span> <i class="fas fa-arrow-right"></i>
+          </button>
+        </form>
+      </div>
+
+      <!-- Right: Event Summary Panel -->
+      <div class="registration-summary-card glass">
+        <div class="summary-event-banner" id="summary-banner" style="background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop&q=80');"></div>
+        <div class="summary-content">
+          <span class="category-badge" id="summary-category">Category</span>
+          <h3 id="summary-title">Loading Event...</h3>
+          
+          <ul class="summary-meta-list">
+            <li>
+              <i class="far fa-calendar-alt"></i>
+              <div>
+                <strong>Date & Time</strong>
+                <p id="summary-date-time">Loading date...</p>
+              </div>
+            </li>
+            <li>
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <strong>Venue</strong>
+                <p id="summary-venue">Loading location...</p>
+              </div>
+            </li>
+            <li>
+              <i class="fas fa-chair"></i>
+              <div>
+                <strong>Ticket Availability</strong>
+                <p id="summary-seats">Loading seats...</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-accent">G</span>atherWay
+        </a>
+        <p>Premium serverless event directory and attendee registration system built with pure Vanilla JavaScript.</p>
+      </div>
+      
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#explore-events">Explore Events</a></li>
+          <li><a href="admin.html">Host Dashboard</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 GatherWay. All rights reserved. Made with vanilla JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="js/registration.js"></script>
+</body>
+</html>
